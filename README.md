@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧶 Puf Örgü
 
-## Getting Started
+El yapımı örgü ürünleri (puf, sepet, makrome, dekoratif ürünler) satan bir işletme için ürün kataloğu ve yönetim paneli. Müşteriler ürünleri kategoriye göre inceler ve WhatsApp üzerinden sipariş verir; işletme sahibi ürünleri admin panelinden yönetir.
 
-First, run the development server:
+**Canlı:** https://puf-orgu-web.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Storage-3FCF8E?logo=supabase&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Özellikler
+
+**Vitrin**
+- Ana sayfa, öne çıkan ürünler, kategori bazlı ürün listesi
+- Ürün detay sayfası (malzeme, ölçü, renk seçenekleri, görsel galerisi, stok durumu)
+- Hakkımızda ve iletişim sayfaları
+- WhatsApp ile tek dokunuşla sipariş / soru butonu
+- SEO ve Open Graph meta verileri
+
+**Admin paneli** (`/admin`)
+- Parola ile giriş; Ayarlar sayfasından parola değiştirme (bcrypt)
+- Ürün ekleme, düzenleme, silme; öne çıkan ürün sıralaması
+- Supabase Storage'a görsel yükleme (JPG / PNG / WebP)
+
+## Teknolojiler
+
+| Katman | Teknoloji |
+|---|---|
+| Uygulama | Next.js 16 (App Router), React 19 |
+| Veritabanı | PostgreSQL + Prisma ORM |
+| Dosya depolama | Supabase Storage |
+| Kimlik doğrulama | bcryptjs |
+| Yayın | Vercel |
+
+## Proje Yapısı
+
+```
+src/
+├── app/
+│   ├── page.js              # Ana sayfa
+│   ├── urunler/             # Ürün listesi ve [slug] detay
+│   ├── hakkimizda/, iletisim/
+│   ├── admin/               # Giriş, ürünler, ayarlar
+│   └── api/                 # products, categories, upload, auth
+├── components/              # Header, Footer, ProductCard, WhatsApp butonları
+└── lib/prisma.js
+prisma/
+├── schema.prisma            # Category, Product, Admin
+└── seed.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Kurulum
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Gereksinim: Node.js 20+, PostgreSQL veritabanı, Supabase projesi (görsel depolama için).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/ugurboz/Puf-Orgu_web.git
+cd Puf-Orgu_web
+npm install
+```
 
-## Learn More
+Kök dizinde `.env` oluşturun:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+DATABASE_URL="postgresql://..."
+NEXT_PUBLIC_SUPABASE_URL="https://<proje>.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="..."
+SUPABASE_SERVICE_ROLE_KEY="..."
+ADMIN_PASSWORD="..."
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Veritabanını hazırlayıp geliştirme sunucusunu başlatın:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx prisma db push
+node prisma/seed.js
+npm run dev
+```
 
-## Deploy on Vercel
+Uygulama http://localhost:3000 adresinde açılır.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Lisans
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
